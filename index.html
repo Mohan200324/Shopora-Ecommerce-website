@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SHOPORA - Online Shopping</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+<div id="loader">
+    <h1>SHOPORA</h1>
+    <p>Loading...</p>
+</div>
+
+
+
+    <header>
+        <nav class="navbar">
+
+            <h1 class="logo">SHOPORA</h1>
+
+            
+<ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+
+<li><a href="#wishlist">❤️ Wishlist</a></li>
+
+</ul>
+
+
+          <button class="cart" onclick="showCart()">
+    🛒 Cart (<span id="cart-count">0</span>)
+</button>
+
+        </nav>
+    </header>
+    
+<div class="search-box">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products..."
+        oninput="searchProducts()">
+
+    <button type="button" onclick="clearSearch()">×</button>
+
+    <button type="button" onclick="searchProducts()">
+        Search
+    </button>
+
+    <p id="result-count"></p>
+
+</div>
+
+<section class="products" id="products"><h2>Our Latest Products</h2>
+    <div class="category-buttons">
+
+    <button onclick="filterCategory('all')">All Products</button>
+
+    <button onclick="filterCategory('electronics')">Electronics</button>
+
+    <button onclick="filterCategory('fashion')">Fashion</button>
+
+    <button onclick="filterCategory('accessories')">Accessories</button>
+
+</div>
+
+<div class="product-container">
+
+    <div class="product-card">
+      
+<img
+src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+alt="Headphones"
+onclick="showProductDetails('Headphones')">
+
+      <h3 onclick="showProductDetails('Headphones')">
+    Headphones
+</h3>
+       
+<button class="wishlist-btn"
+    onclick="addToWishlist('Headphones')">
+    ❤️ Add to Wishlist
+</button>
+ 
+       
+<p class="old-price">₹1,499</p>
+<p class="new-price">₹1,199</p>
+
+
+<div class="discount-badge">
+    20% OFF
+</div>
+<p class="stock-status">In Stock ✓</p>
+
+       <div class="product-rating">
+    ⭐⭐⭐⭐⭐
+    <span>(4.5/5)</span>
+</div>
+       <button onclick="addToCart('Headphones', 1499)">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card">
+        
+
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+alt="Smart Watch"
+onclick="showProductDetails('Smart Watch')">
+
+
+        <h3 onclick="showProductDetails('Smart Watch')">
+   Smart Watch
+</h3>
+<button class="wishlist-btn"
+    onclick="addToWishlist('Smart Watch')">
+    ❤️ Add to Wishlist
+</button>
+
+        <p class="old-price">₹2,499</p>
+<p class="new-price">₹2,124</p>
+
+<div class="discount-badge">
+    15% OFF
+</div>
+<p class="stock-status">In Stock ✓</p>
+
+        <div class="product-rating">
+    ⭐⭐⭐⭐⭐
+    <span>(4.5/5)</span>
+</div>
+      <button onclick="addToCart('Smart Watch', 2499)">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card">
+      
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+alt="Sports Shoes"
+onclick="showProductDetails('Sports Shoes')">
+
+
+        <h3 onclick="showProductDetails('Sports Shoes')">
+   Sports Shoes
+</h3>
+
+<button class="wishlist-btn"
+    onclick="addToWishlist('Sports Shoes')">
+    ❤️ Add to Wishlist
+</button>
+
+       <p class="old-price">₹1,999</p>
+<p class="new-price">₹1,499</p>
+
+<div class="discount-badge">
+    25% OFF
+</div>
+<p class="stock-status low-stock">Only 3 Left!</p>
+<p class="stock-status">Only 3 Left!</p>
+
+        <div class="product-rating">
+    ⭐⭐⭐⭐⭐
+    <span>(4.5/5)</span>
+</div>
+        <button onclick="addToCart('Sports Shoes', 1999)">
+    Add to Cart
+</button>
+    </div>
+
+    <div class="product-card">
+
+
+<img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+alt="Travel Backpack"
+onclick="showProductDetails('Travel Backpack')">
+
+
+        <h3 onclick="showProductDetails('Travel Backpack')">
+    Travel Backpack
+</h3>
+
+<button class="wishlist-btn"
+    onclick="addToWishlist('Travel Backpack')">
+    ❤️ Add to Wishlist
+</button>
+
+      <p class="old-price">₹999</p>
+<p class="new-price">₹899</p>
+
+<div class="discount-badge">
+    10% OFF
+</div>
+<p class="stock-status">In Stock ✓</p>
+
+        <div class="product-rating">
+    ⭐⭐⭐⭐⭐
+    <span>(4.5/5)</span>
+</div>
+       <button onclick="addToCart('Travel Backpack', 999)">
+    Add to Cart
+</button>
+
+</div>
+    </div>  <!-- Last product card -->
+
+</div>      <!-- Product container -->
+
+</section>
+
+</section>
+    
+    <section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Discover Your Style</h1>
+
+        <p>
+            Shop the Latest Trends.
+            Get the Best Deals Online!
+        </p>
+
+       <button class="shop-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Shop Now
+</button>
+
+    </div>
+
+</section>
+
+<section class="cart-section" id="cart-section">
+
+    <h2>Shopping Cart</h2>
+
+    <div id="cart-items">
+        Your cart is empty!
+    </div>
+
+    <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+<button class="checkout-btn" onclick="checkout()">
+    Proceed to Checkout
+</button>
+
+
+</section>
+
+<section class="checkout-section" id="checkout-section" style="display: none;">
+
+    <h2>Checkout Details</h2>
+
+<div class="order-summary">
+
+    <h3>Order Summary</h3>
+
+    <div id="order-summary-items"></div>
+
+    <h3>
+        Total Amount: ₹<span id="summary-total">0</span>
+    </h3>
+
+</div>
+
+
+    <form id="checkout-form">
+
+        <input type="text" id="customer-name"
+            placeholder="Enter Your Name" required>
+
+        <input type="tel" id="customer-phone"
+            placeholder="Enter Phone Number"
+            pattern="[0-9]{10}" required>
+
+        <textarea id="customer-address"
+            placeholder="Enter Your Address"
+            required></textarea>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+</section>
+
+<section class="order-history">
+
+    <h2>My Order History</h2>
+
+    <div id="order-history-list">
+        No Orders Yet!
+    </div>
+
+</section>
+
+<section class="wishlist-section" id="wishlist">
+
+    <h2>❤️ My Wishlist</h2>
+
+    <div id="wishlist-items">
+        Your Wishlist is Empty!
+    </div>
+
+</section>
+
+
+<div id="product-modal" class="product-modal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeProductDetails()">×</button>
+
+        <h2 id="modal-product-name">Product Name</h2>
+
+        <h3 id="modal-product-price"></h3>
+
+        <p id="modal-product-description"></p>
+
+    
+
+    </div>
+
+</div>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
+
+    <script src="script.js"></script>
+
+<section class="contact-section" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Have any questions? Contact us!</p>
+
+        <form id="contact-form">
+
+    <input type="text" placeholder="Your Name" required>
+
+    <input type="email" placeholder="Your Email" required>
+
+    <textarea placeholder="Your Message" required></textarea>
+
+    <button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+
+
+<section class="newsletter">
+
+    <h2>Subscribe to Our Newsletter</h2>
+
+    <p>Get latest offers and updates directly to your inbox!</p>
+
+    <form id="newsletter-form" onsubmit="return false;">
+
+        <input
+            type="email"
+            id="newsletter-email"
+            placeholder="Enter your email address"
+            required>
+
+        <button type="button" onclick="subscribeNewsletter()">
+    Subscribe
+</button>
+
+    </form>
+
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>SHOPORA</h2>
+            <p>Your One Stop Online Shopping Destination.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+
+<div class="footer-box">
+    <h3>Follow Us</h3>
+
+    <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+
+    <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+
+    <a href="https://www.youtube.com/" target="_blank">YouTube</a>
+</div>
+
+            <p>Email: shopora@gmail.com</p>
+            <p>Phone: +91 2409200329</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2026 SHOPORA. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+
+<section class="about-section" id="about">
+
+    <h2>About SHOPORA</h2>
+
+    <p>
+        Welcome to SHOPORA! Your one stop online shopping destination.
+        We provide quality products at affordable prices.
+        Our goal is to make online shopping simple,
+        easy and enjoyable for everyone.
+    </p>
+
+</section>
+
+<button id="backToTop" onclick="scrollToTop()">
+    ↑ Back to Top
+</button>
+
+
+</body>
+
+
+</html>

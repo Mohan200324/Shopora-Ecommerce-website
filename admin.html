@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPORA Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #222;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .order {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        #dashboard {
+            display: none;
+        }
+
+        #message {
+            text-align: center;
+            color: #c00;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SHOPORA ADMIN DASHBOARD</h1>
+
+    <div class="box" id="login-section">
+        <h2>Admin Login</h2>
+
+        <input type="email" id="admin-email"
+               placeholder="Admin Email">
+
+        <input type="password" id="admin-password"
+               placeholder="Admin Password">
+
+        <button onclick="adminLogin()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <div id="dashboard">
+        <div class="box">
+            <h2>Customer Orders</h2>
+            <button onclick="loadOrders()">Refresh Orders</button>
+            <button onclick="adminLogout()">Logout</button>
+            <div id="orders-list"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+
+<script src="firebase.js"></script>
+
+<script>
+const auth = firebase.auth();
+
+auth.onAuthStateChanged(async function(user) {
+
+    if (user) {
+        try {
+            const adminDoc = await db.collection("admins")
+                .doc(user.uid).get();
+
+            if (adminDoc.exists) {
+                document.getElementById("login-section").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+                loadOrders();
+            } else {
+                await auth.signOut();
+                document.getElementById("message").textContent =
+                    "Access denied. Admin only.";
+            }
+        } catch (error) {
+            document.getElementById("message").textContent =
+                "Error: " + error.message;
+        }
+    } else {
+        document.getElementById("login-section").style.display = "block";
+        document.getElementById("dashboard").style.display = "none";
+    }
+});
+
+async function adminLogin() {
+    const email = document.getElementById("admin-email").value;
+    const password = document.getElementById("admin-password").value;
+
+    try {
+        await auth.signInWithEmailAndPassword(email, password);
+        document.getElementById("message").textContent = "";
+    } catch (error) {
+        document.getElementById("message").textContent = error.message;
+    }
+}
+
+async function loadOrders() {
+    const list = document.getElementById("orders-list");
+    list.textContent = "Loading orders...";
+
+    try {
+        const snapshot = await db.collection("orders").get();
+        list.replaceChildren();
+
+        if (snapshot.empty) {
+            list.textContent = "No orders found.";
+            return;
+        }
+
+        snapshot.forEach(function(doc) {
+            const order = doc.data();
+
+            const card = document.createElement("div");
+            card.className = "order";
+
+            const title = document.createElement("h3");
+            title.textContent = "Order ID: " + order.id;
+            card.appendChild(title);
+
+            [
+                "Customer: " + order.name,
+                "Phone: " + order.phone,
+                "Address: " + order.address,
+                "Total: ₹" + order.total,
+                "Date: " + order.date
+            ].forEach(function(value) {
+                const p = document.createElement("p");
+                p.textContent = value;
+                card.appendChild(p);
+            });
+
+            const itemsTitle = document.createElement("strong");
+            itemsTitle.textContent = "Products:";
+            card.appendChild(itemsTitle);
+
+            (order.items || []).forEach(function(item) {
+                const p = document.createElement("p");
+                p.textContent = item.name + " × " +
+                    item.quantity + " - ₹" +
+                    (item.price * item.quantity);
+                card.appendChild(p);
+            });
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.textContent = "Unable to load orders: " + error.message;
+    }
+}
+
+function adminLogout() {
+    auth.signOut();
+}
+</script>
+
+</body>
+</html>
